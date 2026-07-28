@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Iriswood Sproutfield Commons</title>
+  <!-- google fonts: premium serif + modern sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f0;
+      color: #1c2a1f;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    /* ----- brand identity : Iriswood Sproutfield Commons ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2f4b3c;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8dcc8;
+      font-size: 1.6rem;
+      font-family: 'DM Serif Display', serif;
+      transform: rotate(-4deg);
+      box-shadow: 0 8px 16px rgba(32, 48, 32, 0.08);
+    }
+    .brand-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #1e2f23;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #5a6b53;
+      margin-top: 0.1rem;
+    }
+    /* ----- navigation (unique) ----- */
+    .nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0 2.5rem;
+      border-bottom: 2px dotted #d6cebc;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d3d2a;
+      position: relative;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #7f9c7a;
+    }
+    .nav-extra {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      color: #4a5f44;
+    }
+    /* about page specific sections */
+    .about-hero {
+      margin: 3rem 0 4rem;
+      padding: 3rem 3.5rem;
+      background: #f3efe6;
+      border-radius: 90px 20px 90px 20px;
+      box-shadow: 0 20px 40px -20px rgba(40, 55, 30, 0.2);
+    }
+    .about-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem;
+      line-height: 1.1;
+      color: #1f3121;
+      letter-spacing: -0.02em;
+      max-width: 12ch;
+    }
+    .about-hero .dek {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #3b4d37;
+      border-left: 6px solid #b6c9a8;
+      padding-left: 2rem;
+      margin-top: 0.5rem;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    .mission-card {
+      background: #eae5d7;
+      padding: 2.2rem 1.8rem;
+      border-radius: 80px 8px 80px 8px;
+      border: 1px solid #d2cbbc;
+      transition: all 0.15s;
+    }
+    .mission-card:nth-child(2) {
+      background: #dde2d3;
+      border-radius: 8px 80px 8px 80px;
+      transform: translateY(-0.4rem);
+    }
+    .mission-card:nth-child(3) {
+      background: #f0efe0;
+      border-radius: 30px 30px 8px 30px;
+    }
+    .mission-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      border-bottom: 3px double #7f9474;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .team-section {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 3rem;
+      margin: 5rem 0;
+      background: #e3dfd1;
+      padding: 2.8rem 3rem;
+      border-radius: 20px 80px 20px 80px;
+    }
+    .team-section .meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .team-section .meta .tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #536a4b;
+      border: 1px solid #859b78;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      width: fit-content;
+    }
+    .team-section .content {
+      background: #f8f5ec;
+      padding: 2.5rem 2.8rem;
+      border-radius: 60px 8px 60px 8px;
+      box-shadow: 0 18px 32px -12px #414f37;
+    }
+    .team-section .content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .team-member {
+      background: #edeadb;
+      padding: 1.2rem 1.5rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #d0cbb8;
+    }
+    .team-member h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+    .timeline-about {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 4rem 0 3rem;
+      background: #f3efe3;
+      padding: 2.5rem 3rem;
+      border-radius: 120px 12px 120px 12px;
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1fr 3fr 1fr;
+      gap: 1.8rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid #dad1bb;
+      align-items: baseline;
+    }
+    .timeline-row .date {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: #425a3a;
+    }
+    .values-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0 5rem;
+    }
+    .value-item {
+      background: #f0ede1;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #dcd3bf;
+      box-shadow: 0 12px 20px -14px #7e8d70;
+    }
+    .value-item:nth-child(2) { border-radius: 8px 40px 8px 40px; background: #dde2d0; }
+    .value-item:nth-child(3) { border-radius: 60px 8px 8px 60px; background: #e2dfcc; }
+    .footer {
+      margin-top: 6rem;
+      padding: 3rem 0 1rem;
+      border-top: 2px solid #cbcfbb;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #ebecdf;
+      border-radius: 60px 20px 0 0;
+      padding: 3rem 2.5rem 2rem;
+    }
+    .footer h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer a {
+      display: block;
+      color: #2b4027;
+      text-decoration: none;
+      font-weight: 300;
+      padding: 0.2rem 0;
+      border-bottom: 1px dotted #b4b9a4;
+      width: fit-content;
+    }
+    .footer-copy {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4a5d44;
+      margin-top: 1.5rem;
+      border-top: 1px solid #b6bea6;
+      padding-top: 1.8rem;
+    }
+    .badge {
+      background: #cbd7bb;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .btn-outline {
+      border: 1px solid #3a5a32;
+      padding: 0.3rem 1.6rem;
+      border-radius: 60px;
+      background: transparent;
+      font-weight: 500;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: #3a5a32;
+      color: #f6f3e6;
+    }
+    @media (max-width: 900px) {
+      .mission-grid, .values-list { grid-template-columns: 1fr 1fr; }
+      .team-section { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer { grid-template-columns: 1fr 1fr; }
+      .timeline-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+    @media (max-width: 600px) {
+      .mission-grid, .values-list, .footer { grid-template-columns: 1fr; }
+      .nav-wrapper { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .about-hero h1 { font-size: 2.8rem; }
+    }
+    .img-about {
+      width: 100%;
+      height: 180px;
+      background: #b7c7a2;
+      border-radius: 80px 12px 80px 12px;
+      background-image: radial-gradient(circle at 20% 30%, #bfd2aa, #8aa07a);
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1d321e;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header / navigation -->
+  <div class="nav-wrapper">
+    <a href="#" class="brand">
+      <div class="brand-icon">🌱</div>
+      <div class="brand-text">Iriswood <span>sproutfield commons</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+    <div class="nav-extra">
+      <span>🌿</span>
+      <span>search</span>
+    </div>
+  </div>
+
+  <!-- about hero -->
+  <div class="about-hero">
+    <span class="badge">· about the commons</span>
+    <h1>Authority in every leaf</h1>
+    <div class="dek">Iriswood Sproutfield Commons is a living library, a garden think-tank, and a quiet rebellion against forgetfulness.</div>
+    <div style="margin-top: 2rem;"><span class="btn-outline">read our manifesto →</span></div>
+    <div class="img-about" style="margin-top: 1.8rem;">🌿 field & forest · Iriswood</div>
+  </div>
+
+  <!-- mission grid -->
+  <div class="mission-grid">
+    <div class="mission-card"><h3>🌱 root</h3><p>We believe that gardening is the most ancient form of knowledge — and that every seed carries a story. Our mission is to preserve, interpret, and share that story with clarity and depth.</p></div>
+    <div class="mission-card"><h3>📘 craft</h3><p>From no-dig beds to fungal corridors, we document the practical and the poetic. Our guides are built from decades of hands-on experience and peer-reviewed lore.</p></div>
+    <div class="mission-card"><h3>🧭 commons</h3><p>This is a shared ground. We invite gardeners, scientists, and storytellers to contribute. The commons belongs to all who tend it.</p></div>
+  </div>
+
+  <!-- team section -->
+  <div class="team-section">
+    <div class="meta">
+      <span class="tag">gardeners & writers</span>
+      <h2 style="font-family: 'DM Serif Display', serif; font-size: 2.6rem; line-height: 1.1;">The keepers</h2>
+      <p style="font-weight: 300; margin-top: 0.8rem;">A small fellowship of soil-obsessed editors, ecologists, and herbalists.</p>
+      <div style="margin-top: 1.2rem;">🌾 12 core contributors</div>
+    </div>
+    <div class="content">
+      <h2>From many hands, one almanac</h2>
+      <p><strong>We are rooted in the Pacific Northwest, but our reach is global.</strong> Our team includes a former botanist, a permaculture designer, a seed saver, and a writer who once lived in a yurt.</p>
+      <div class="team-grid">
+        <div class="team-member"><h4>Dr. Althea Moss</h4><p style="font-weight:300;">soil ecology · 18 years</p></div>
+        <div class="team-member"><h4>Jonas Birch</h4><p style="font-weight:300;">perennial systems · 12 years</p></div>
+        <div class="team-member"><h4>Mira Larkspur</h4><p style="font-weight:300;">heritage seeds · 9 years</p></div>
+        <div class="team-member"><h4>Elias Thorne</h4><p style="font-weight:300;">mycology · 14 years</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- timeline / archive style (about version) -->
+  <div class="timeline-about">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <h3 style="font-family: 'DM Serif Display', serif; font-size: 2rem;">📜 our story</h3>
+      <span style="background: #a8b696; padding: 0.2rem 1.5rem; border-radius: 60px;">since 2020</span>
+    </div>
+    <div class="timeline-row"><span class="date">2020</span><span>Iriswood founded as a small blog on polyculture</span><span>🌱</span></div>
+    <div class="timeline-row"><span class="date">2022</span><span>First field guide published: "The No-Dig Bed"</span><span>📘</span></div>
+    <div class="timeline-row"><span class="date">2024</span><span>Commons expanded to include 40+ contributors</span><span>🌾</span></div>
+    <div class="timeline-row"><span class="date">2026</span><span>Digital library launches with 200+ articles</span><span>✨</span></div>
+  </div>
+
+  <!-- values list -->
+  <div class="values-list">
+    <div class="value-item"><span style="font-size:2.2rem;">🧑‍🌾</span><h4>stewardship</h4><p>We tend the land and the archive with equal care.</p></div>
+    <div class="value-item"><span style="font-size:2.2rem;">📚</span><h4>depth over speed</h4><p>Every article is researched, cited, and lived.</p></div>
+    <div class="value-item"><span style="font-size:2.2rem;">🤝</span><h4>open commons</h4><p>Knowledge belongs to everyone. We share freely.</p></div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <div><h4>Iriswood Commons</h4><p style="font-weight: 300; max-width: 20ch;">A living library of garden authority. Est. 2025.</p><div style="display: flex; gap: 0.8rem; margin-top: 0.8rem;">🌱🌾🍂</div></div>
+    <div><h4>pages</h4><a href="#">blog</a><a href="#">categories</a><a href="#">authors</a><a href="#">archive</a></div>
+    <div><h4>info</h4><a href="#">about</a><a href="#">contact</a><a href="#">editorial policy</a><a href="#">FAQ</a></div>
+    <div><h4>legal</h4><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a><a href="#">sitemap</a></div>
+    <div class="footer-copy">© 2026 Iriswood Sproutfield Commons · handcrafted authority · all rights reserved</div>
+  </div>
+
+</div>
+</body>
+</html>

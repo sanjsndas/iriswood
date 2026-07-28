@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iriswood · Privacy · authority gardening</title>
+  <!-- google fonts: premium serif + modern sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f0;
+      color: #1c2a1f;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    /* ----- brand identity : Iriswood Sproutfield Commons ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2f4b3c;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8dcc8;
+      font-size: 1.6rem;
+      font-family: 'DM Serif Display', serif;
+      transform: rotate(-4deg);
+      box-shadow: 0 8px 16px rgba(32, 48, 32, 0.08);
+    }
+    .brand-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #1e2f23;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #5a6b53;
+      margin-top: 0.1rem;
+    }
+    /* ----- navigation (unique) ----- */
+    .nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0 2.5rem;
+      border-bottom: 2px dotted #d6cebc;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d3d2a;
+      position: relative;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #7f9c7a;
+    }
+    .nav-extra {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      color: #4a5f44;
+    }
+    /* privacy hero – unique */
+    .privacy-hero {
+      background: #f3efe6;
+      padding: 3rem 3.5rem;
+      border-radius: 100px 20px 100px 20px;
+      margin: 3rem 0 3.5rem;
+      box-shadow: 0 20px 40px -20px rgba(40, 55, 30, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .privacy-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.8rem;
+      line-height: 1.1;
+      color: #1f3121;
+      letter-spacing: -0.02em;
+    }
+    .privacy-hero .sub {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #3b4d37;
+      border-left: 6px solid #b6c9a8;
+      padding-left: 2rem;
+      margin-top: 0.8rem;
+    }
+    .privacy-hero .badge {
+      background: #cbd7bb;
+      padding: 0.2rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-block;
+    }
+    /* privacy content grid */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      margin: 3rem 0 4rem;
+    }
+    .privacy-main {
+      background: #ece8db;
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 12px 80px 12px;
+      border: 1px solid #d2cbbc;
+      box-shadow: 0 16px 28px -12px #6b7d5f;
+    }
+    .privacy-main h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      border-bottom: 3px double #7f9474;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    .privacy-main h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.4rem;
+      color: #253d23;
+    }
+    .privacy-main p {
+      margin: 1rem 0;
+      font-weight: 300;
+    }
+    .privacy-main ul {
+      padding-left: 1.5rem;
+      margin: 0.8rem 0 1.5rem;
+      font-weight: 300;
+    }
+    .privacy-main li {
+      margin: 0.4rem 0;
+    }
+    .privacy-side {
+      background: #eae5d7;
+      padding: 2.5rem 2.2rem;
+      border-radius: 20px 80px 20px 80px;
+      border: 1px solid #d2cbbc;
+      height: fit-content;
+    }
+    .privacy-side h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      border-bottom: 2px dotted #a6b898;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .privacy-side .item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin: 1.6rem 0;
+      border-bottom: 1px dashed #c2cbb0;
+      padding-bottom: 1.2rem;
+    }
+    .privacy-side .item:last-child {
+      border-bottom: none;
+    }
+    .privacy-side .icon {
+      font-size: 2rem;
+      width: 3rem;
+      text-align: center;
+    }
+    .privacy-side .info {
+      font-weight: 400;
+    }
+    .privacy-side .info strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #405a38;
+    }
+    .privacy-side .info a {
+      color: #1f3a1f;
+      text-decoration: none;
+      border-bottom: 1px dotted #7a8f6e;
+    }
+    .privacy-side .info a:hover {
+      border-bottom: 2px solid #2f4b3c;
+    }
+    .highlight-box {
+      background: #dde2d0;
+      padding: 1rem 1.8rem;
+      border-radius: 60px 8px 60px 8px;
+      margin: 1.8rem 0 0.5rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+    /* footer – consistent */
+    .footer {
+      margin-top: 6rem;
+      padding: 3rem 0 1rem;
+      border-top: 2px solid #cbcfbb;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #ebecdf;
+      border-radius: 60px 20px 0 0;
+      padding: 3rem 2.5rem 2rem;
+    }
+    .footer h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer a {
+      display: block;
+      color: #2b4027;
+      text-decoration: none;
+      font-weight: 300;
+      padding: 0.2rem 0;
+      border-bottom: 1px dotted #b4b9a4;
+      width: fit-content;
+    }
+    .footer-copy {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4a5d44;
+      margin-top: 1.5rem;
+      border-top: 1px solid #b6bea6;
+      padding-top: 1.8rem;
+    }
+    /* responsive */
+    @media (max-width: 900px) {
+      .privacy-grid, .footer {
+        grid-template-columns: 1fr;
+      }
+      .privacy-hero {
+        padding: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer {
+        padding: 2rem 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .privacy-hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header / navigation (consistent) -->
+  <div class="nav-wrapper">
+    <a href="#" class="brand">
+      <div class="brand-icon">🌱</div>
+      <div class="brand-text">Iriswood <span>sproutfield commons</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+    <div class="nav-extra">
+      <span>🌿</span>
+      <span>search</span>
+    </div>
+  </div>
+
+  <!-- privacy hero -->
+  <div class="privacy-hero">
+    <div>
+      <span class="badge">· guardianship</span>
+      <h1>Your data,<br>our covenant</h1>
+      <div class="sub">How Iriswood tends to your information with care, clarity, and respect.</div>
+    </div>
+    <div style="background: #dde2d0; border-radius: 80px 8px 80px 8px; padding: 1.2rem 2.2rem; border: 1px solid #bcc9ab;">
+      <span style="font-size: 3rem; display: block; text-align: center;">🔒🌱</span>
+      <p style="font-weight: 300; margin-top: 0.2rem;">last revised: 15 June 2026</p>
+    </div>
+  </div>
+
+  <!-- privacy grid: main policy + side details -->
+  <div class="privacy-grid">
+    <div class="privacy-main">
+      <h2>Privacy Policy</h2>
+      <p><strong>Iriswood Sproutfield Commons</strong> (“we”, “us”, “our”) is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your information when you visit our website or engage with our community.</p>
+
+      <h3>1. Information we collect</h3>
+      <p>We may collect personal information such as your name, email address, and any details you provide through forms, subscriptions, or correspondence. We also gather non‑personal data like browser type, device information, and site usage via analytics.</p>
+
+      <h3>2. How we use your data</h3>
+      <ul>
+        <li>To respond to your inquiries and provide requested services</li>
+        <li>To send occasional updates about events, workshops, or new content</li>
+        <li>To improve our website, resources, and community offerings</li>
+        <li>To comply with legal obligations</li>
+      </ul>
+
+      <h3>3. Data sharing & protection</h3>
+      <p>We never sell or rent your personal data. Trusted third‑party services (e.g., email delivery, analytics) may process data solely on our behalf, bound by confidentiality. We implement industry‑standard safeguards to protect against unauthorized access, alteration, or loss.</p>
+
+      <h3>4. Your rights</h3>
+      <p>You have the right to access, correct, or request deletion of your personal data at any time. You may also opt out of promotional communications. To exercise these rights, please <a href="contact.html" style="color: #1f3a1f; border-bottom: 1px dotted #7a8f6e; text-decoration: none;">contact our field office</a>.</p>
+
+      <h3>5. Cookies & tracking</h3>
+      <p>We use minimal cookies to enhance user experience and analyze site traffic. You can manage cookie preferences in your browser settings. For more details, see our <a href="cookies.html" style="color: #1f3a1f; border-bottom: 1px dotted #7a8f6e; text-decoration: none;">Cookies Policy</a>.</p>
+
+      <div class="highlight-box">
+        🌾 “We treat your data like a rare heirloom seed — with the utmost care and intention.”
+      </div>
+      <p style="margin-top: 1.8rem; font-size: 0.9rem;">This policy may be updated occasionally. Significant changes will be communicated via our website or email.</p>
+    </div>
+
+    <!-- side bar – quick links + summary -->
+    <div class="privacy-side">
+      <h3>⚖️ privacy at a glance</h3>
+      <div class="item">
+        <div class="icon">📌</div>
+        <div class="info"><strong>collected data</strong> name, email, usage patterns</div>
+      </div>
+      <div class="item">
+        <div class="icon">🔐</div>
+        <div class="info"><strong>storage & security</strong> encrypted, access limited</div>
+      </div>
+      <div class="item">
+        <div class="icon">✉️</div>
+        <div class="info"><strong>data officer</strong> <a href="mailto:privacy@iriswoodcommons.garden">privacy@iriswoodcommons.garden</a></div>
+      </div>
+      <div class="item">
+        <div class="icon">📅</div>
+        <div class="info"><strong>policy review</strong> quarterly · next: Sept 2026</div>
+      </div>
+      <div style="margin-top: 2rem; background: #dde2d0; padding: 1rem 1.5rem; border-radius: 60px 8px 60px 8px;">
+        <p style="font-weight: 300; font-style: italic;">“Your trust is the soil in which we grow.”</p>
+        <div style="display: flex; gap: 0.8rem; margin-top: 0.6rem; flex-wrap: wrap;">
+          <span style="background: #c2cfb0; padding: 0.1rem 1.2rem; border-radius: 60px; font-size: 0.8rem;">GDPR compliant</span>
+          <span style="background: #c2cfb0; padding: 0.1rem 1.2rem; border-radius: 60px; font-size: 0.8rem;">CCPA ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer (consistent) -->
+  <div class="footer">
+    <div><h4>Iriswood Commons</h4><p style="font-weight: 300; max-width: 20ch;">A living library of garden authority. Est. 2025.</p><div style="display: flex; gap: 0.8rem; margin-top: 0.8rem;">🌱🌾🍂</div></div>
+    <div><h4>pages</h4><a href="#">blog</a><a href="#">categories</a><a href="#">authors</a><a href="#">archive</a></div>
+    <div><h4>info</h4><a href="#">about</a><a href="#">contact</a><a href="#">editorial policy</a><a href="#">FAQ</a></div>
+    <div><h4>legal</h4><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a><a href="#">sitemap</a></div>
+    <div class="footer-copy">© 2026 Iriswood Sproutfield Commons · handcrafted authority · all rights reserved</div>
+  </div>
+
+</div>
+</body>
+</html>

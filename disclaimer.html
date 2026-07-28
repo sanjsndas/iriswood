@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iriswood · Disclaimer · seed & soil</title>
+  <!-- google fonts: premium serif + modern sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f0;
+      color: #1c2a1f;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+    /* ----- brand identity : Iriswood Sproutfield Commons ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: #2f4b3c;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8dcc8;
+      font-size: 1.6rem;
+      font-family: 'DM Serif Display', serif;
+      transform: rotate(-4deg);
+      box-shadow: 0 8px 16px rgba(32, 48, 32, 0.08);
+    }
+    .brand-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #1e2f23;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #5a6b53;
+      margin-top: 0.1rem;
+    }
+    /* ----- navigation (unique) ----- */
+    .nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0 2.5rem;
+      border-bottom: 2px dotted #d6cebc;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d3d2a;
+      position: relative;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #7f9c7a;
+    }
+    .nav-extra {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      color: #4a5f44;
+    }
+    /* disclaimer hero – unique */
+    .disclaimer-hero {
+      background: #f3efe6;
+      padding: 3rem 3.5rem;
+      border-radius: 100px 20px 100px 20px;
+      margin: 3rem 0 3.5rem;
+      box-shadow: 0 20px 40px -20px rgba(40, 55, 30, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .disclaimer-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.8rem;
+      line-height: 1.1;
+      color: #1f3121;
+      letter-spacing: -0.02em;
+    }
+    .disclaimer-hero .sub {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #3b4d37;
+      border-left: 6px solid #b6c9a8;
+      padding-left: 2rem;
+      margin-top: 0.8rem;
+    }
+    .disclaimer-hero .badge {
+      background: #cbd7bb;
+      padding: 0.2rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-block;
+    }
+    /* disclaimer content grid */
+    .disclaimer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      margin: 3rem 0 4rem;
+    }
+    .disclaimer-main {
+      background: #ece8db;
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 12px 80px 12px;
+      border: 1px solid #d2cbbc;
+      box-shadow: 0 16px 28px -12px #6b7d5f;
+    }
+    .disclaimer-main h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      border-bottom: 3px double #7f9474;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    .disclaimer-main h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.4rem;
+      color: #253d23;
+    }
+    .disclaimer-main p {
+      margin: 1rem 0;
+      font-weight: 300;
+    }
+    .disclaimer-main ul {
+      padding-left: 1.5rem;
+      margin: 0.8rem 0 1.5rem;
+      font-weight: 300;
+    }
+    .disclaimer-main li {
+      margin: 0.4rem 0;
+    }
+    .disclaimer-side {
+      background: #eae5d7;
+      padding: 2.5rem 2.2rem;
+      border-radius: 20px 80px 20px 80px;
+      border: 1px solid #d2cbbc;
+      height: fit-content;
+    }
+    .disclaimer-side h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      border-bottom: 2px dotted #a6b898;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .disclaimer-side .item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin: 1.6rem 0;
+      border-bottom: 1px dashed #c2cbb0;
+      padding-bottom: 1.2rem;
+    }
+    .disclaimer-side .item:last-child {
+      border-bottom: none;
+    }
+    .disclaimer-side .icon {
+      font-size: 2rem;
+      width: 3rem;
+      text-align: center;
+    }
+    .disclaimer-side .info {
+      font-weight: 400;
+    }
+    .disclaimer-side .info strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #405a38;
+    }
+    .disclaimer-side .info a {
+      color: #1f3a1f;
+      text-decoration: none;
+      border-bottom: 1px dotted #7a8f6e;
+    }
+    .disclaimer-side .info a:hover {
+      border-bottom: 2px solid #2f4b3c;
+    }
+    .highlight-box {
+      background: #dde2d0;
+      padding: 1rem 1.8rem;
+      border-radius: 60px 8px 60px 8px;
+      margin: 1.8rem 0 0.5rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+    /* footer – consistent */
+    .footer {
+      margin-top: 6rem;
+      padding: 3rem 0 1rem;
+      border-top: 2px solid #cbcfbb;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #ebecdf;
+      border-radius: 60px 20px 0 0;
+      padding: 3rem 2.5rem 2rem;
+    }
+    .footer h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer a {
+      display: block;
+      color: #2b4027;
+      text-decoration: none;
+      font-weight: 300;
+      padding: 0.2rem 0;
+      border-bottom: 1px dotted #b4b9a4;
+      width: fit-content;
+    }
+    .footer-copy {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4a5d44;
+      margin-top: 1.5rem;
+      border-top: 1px solid #b6bea6;
+      padding-top: 1.8rem;
+    }
+    /* responsive */
+    @media (max-width: 900px) {
+      .disclaimer-grid, .footer {
+        grid-template-columns: 1fr;
+      }
+      .disclaimer-hero {
+        padding: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer {
+        padding: 2rem 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .disclaimer-hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header / navigation (consistent) -->
+  <div class="nav-wrapper">
+    <a href="#" class="brand">
+      <div class="brand-icon">🌱</div>
+      <div class="brand-text">Iriswood <span>sproutfield commons</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+    <div class="nav-extra">
+      <span>🌿</span>
+      <span>search</span>
+    </div>
+  </div>
+
+  <!-- disclaimer hero -->
+  <div class="disclaimer-hero">
+    <div>
+      <span class="badge">· legal soil</span>
+      <h1>Disclaimer &<br>limitations</h1>
+      <div class="sub">How Iriswood cultivates clarity, honesty, and responsible stewardship.</div>
+    </div>
+    <div style="background: #dde2d0; border-radius: 80px 8px 80px 8px; padding: 1.2rem 2.2rem; border: 1px solid #bcc9ab;">
+      <span style="font-size: 3rem; display: block; text-align: center;">⚖️🌾</span>
+      <p style="font-weight: 300; margin-top: 0.2rem;">last revised: 15 June 2026</p>
+    </div>
+  </div>
+
+  <!-- disclaimer grid: main policy + side details -->
+  <div class="disclaimer-grid">
+    <div class="disclaimer-main">
+      <h2>Disclaimer</h2>
+      <p><strong>Iriswood Sproutfield Commons</strong> (“we”, “us”, “our”) provides content for general informational and educational purposes only. By accessing this site, you agree to the terms outlined below.</p>
+
+      <h3>General information</h3>
+      <p>All content on this website — including articles, guides, and commentary — is offered in good faith and represents the views of the authors. It does not constitute professional advice (legal, financial, medical, or otherwise). Always consult a qualified professional for specific concerns.</p>
+
+      <h3>Accuracy & completeness</h3>
+      <p>We strive to ensure that information is accurate and up‑to‑date. However, we make no representations or warranties of any kind, express or implied, about the completeness, reliability, or availability of the content. Any reliance you place on such information is strictly at your own risk.</p>
+
+      <h3>External links</h3>
+      <p>Our site may contain links to external websites. We have no control over the content or practices of third‑party sites and assume no responsibility for their privacy policies, terms, or accuracy. Inclusion of a link does not imply endorsement.</p>
+
+      <h3>Affiliate & advertising disclosure</h3>
+      <p>Some links may be affiliate links, meaning we may earn a small commission at no extra cost to you. We only recommend products or services that we believe add value. Any sponsored content will be clearly marked.</p>
+
+      <h3>Limitation of liability</h3>
+      <p>In no event shall Iriswood Sproutfield Commons or its contributors be liable for any loss or damage arising from the use of this website, including direct, indirect, incidental, or consequential damages.</p>
+
+      <!-- unique consent toggle (retained for continuity) -->
+      <div style="background: #dde2d0; padding: 1.5rem 2rem; border-radius: 40px 8px 40px 8px; margin: 1.8rem 0 0.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+        <label for="disclaimerAck" style="display: flex; align-items: center; gap: 0.8rem; font-weight: 400;">
+          <input type="checkbox" id="disclaimerAck" checked> 
+          <span>I acknowledge the disclaimer</span>
+        </label>
+        <button class="consent-btn" onclick="toggleDisclaimer()" style="background: #2f4b3c; border: none; color: #f1efe3; padding: 0.5rem 2rem; border-radius: 60px; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: 0.15s; font-family: 'Inter', sans-serif;">save preference</button>
+      </div>
+      <p style="font-size: 0.85rem; margin-top: 0.2rem;">Your acknowledgment is stored locally as a preference.</p>
+
+      <div class="highlight-box">
+        🌱 “Transparency is the root of trust. We tend it with care.”
+      </div>
+      <p style="margin-top: 1.8rem; font-size: 0.9rem;">This disclaimer may be updated seasonally. Significant changes will be noted on our website.</p>
+    </div>
+
+    <!-- side bar – quick reference -->
+    <div class="disclaimer-side">
+      <h3>⚖️ at a glance</h3>
+      <div class="item">
+        <div class="icon">📘</div>
+        <div class="info"><strong>informational only</strong> not professional advice</div>
+      </div>
+      <div class="item">
+        <div class="icon">🔍</div>
+        <div class="info"><strong>accuracy</strong> no warranties, use at your own risk</div>
+      </div>
+      <div class="item">
+        <div class="icon">🔗</div>
+        <div class="info"><strong>external links</strong> not endorsed, subject to change</div>
+      </div>
+      <div class="item">
+        <div class="icon">💼</div>
+        <div class="info"><strong>affiliate</strong> may earn commission, clearly marked</div>
+      </div>
+      <div style="margin-top: 2rem; background: #dde2d0; padding: 1rem 1.5rem; border-radius: 60px 8px 60px 8px;">
+        <p style="font-weight: 300; font-style: italic;">“Good soil grows good understanding.”</p>
+        <div style="display: flex; gap: 0.8rem; margin-top: 0.6rem; flex-wrap: wrap;">
+          <span style="background: #c2cfb0; padding: 0.1rem 1.2rem; border-radius: 60px; font-size: 0.8rem;">fair use</span>
+          <span style="background: #c2cfb0; padding: 0.1rem 1.2rem; border-radius: 60px; font-size: 0.8rem;">common sense</span>
+        </div>
+      </div>
+      <div style="margin-top: 1.6rem; font-size: 0.9rem; background: #ece8db; padding: 0.8rem 1.2rem; border-radius: 40px 4px 40px 4px;">
+        <p><strong>contact:</strong> <a href="mailto:legal@iriswoodcommons.garden" style="color: #1f3a1f; border-bottom: 1px dotted #7a8f6e; text-decoration: none;">legal@iriswoodcommons.garden</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer (consistent) -->
+  <div class="footer">
+    <div><h4>Iriswood Commons</h4><p style="font-weight: 300; max-width: 20ch;">A living library of garden authority. Est. 2025.</p><div style="display: flex; gap: 0.8rem; margin-top: 0.8rem;">🌱🌾🍂</div></div>
+    <div><h4>pages</h4><a href="#">blog</a><a href="#">categories</a><a href="#">authors</a><a href="#">archive</a></div>
+    <div><h4>info</h4><a href="#">about</a><a href="#">contact</a><a href="#">editorial policy</a><a href="#">FAQ</a></div>
+    <div><h4>legal</h4><a href="#">privacy</a><a href="#">terms</a><a href="#">cookie policy</a><a href="#">disclaimer</a><a href="#">sitemap</a></div>
+    <div class="footer-copy">© 2026 Iriswood Sproutfield Commons · handcrafted authority · all rights reserved</div>
+  </div>
+
+</div>
+<script>
+  // simple interactive disclaimer toggle (demo)
+  function toggleDisclaimer() {
+    const checkbox = document.getElementById('disclaimerAck');
+    const status = checkbox.checked ? 'acknowledged' : 'not acknowledged';
+    alert('⚖️ Preference saved: you have ' + status + ' the disclaimer. (This is a demo — your choice would be stored securely.)');
+  }
+</script>
+</body>
+</html>
